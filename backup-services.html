@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="my">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Wai Yan — Services</title>
+
+   
+  <style>
+    :root {
+  --bg: #f0f7f3;
+  --card: #ffffff;
+  --muted: #6b6b6b;
+  --primary: #2f7a6b;
+  --accent: #62a88f;
+  --danger: #e74c3c;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Noto Sans", "Helvetica Neue", Arial;
+  background: var(--bg);
+  color: #222;
+  -webkit-font-smoothing: antialiased;
+}
+
+header {
+  background: var(--primary);
+  color: #fff;
+  padding: 14px 0;
+  position: sticky;
+  top: 0;
+  z-index: 40;
+}
+
+.site-wrap {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 18px;
+}
+
+main {
+  padding: 28px 0 80px;
+}
+
+.lead {
+  text-align: center;
+  margin-bottom: 22px;
+}
+.lead h1 {
+  margin: 6px 0;
+  font-size: 1.8rem;
+  color: var(--primary);
+}
+.lead p {
+  margin: 0;
+  color: var(--muted);
+}
+
+/* Service cards */
+.service-cards {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 18px;
+}
+.card {
+  background: var(--card);
+  width: 300px;
+  border-radius: 14px;
+  box-shadow: 0 6px 20px rgba(19, 25, 24, 0.06);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+  position: relative;
+}
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 40px rgba(19, 25, 24, 0.08);
+}
+.illustration-box {
+  height: 160px;
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 48px;
+}
+.card h3 {
+  margin: 14px 16px 6px;
+  color: var(--primary);
+  font-size: 1.05rem;
+}
+.summary {
+  margin: 0 16px 14px;
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+.cta-button {
+  margin: 0 16px 18px;
+  background: var(--primary);
+  color: #fff;
+  text-align: center;
+  padding: 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 700;
+}
+.cta-button:hover {
+  background: var(--accent);
+}
+
+.detail {
+  display: none;
+  padding: 10px 18px 22px;
+  overflow: auto;
+  color: #333;
+}
+.detail h4 {
+  color: var(--primary);
+  margin-bottom: 8px;
+}
+.detail ul {
+  margin: 8px 0 12px 18px;
+}
+.detail p {
+  margin: 8px 0 0;
+}
+
+.back-button {
+  display: none;
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--danger);
+  color: #fff;
+  border: none;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-weight: 700;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+}
+
+.card.expanded {
+  z-index: 60;
+  box-shadow: 0 30px 80px rgba(10, 20, 20, 0.25);
+}
+
+/* desktop expanded size */
+@media (min-width: 900px) {
+  .card.expanded {
+    width: 800px;
+    height: 800px;
+    border-radius: 12px;
+  }
+  .card.expanded .detail {
+    display: block;
+    max-height: calc(800px - 160px - 120px);
+    overflow: auto;
+  }
+  .card.expanded .summary,
+  .card.expanded .cta-button {
+    display: none;
+  }
+  .card.expanded .back-button {
+    display: flex;
+  }
+}
+
+/* mobile expanded size */
+@media (max-width: 899px) {
+  .service-cards {
+    flex-direction: column;
+    align-items: center;
+  }
+  .card {
+    width: 92%;
+    height: auto;
+  }
+  .card.expanded {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 92%;
+    height: 72vh;
+    border-radius: 12px;
+  }
+  .card.expanded .detail {
+    display: block;
+    max-height: calc(72vh - 160px - 110px);
+    overflow: auto;
+  }
+  .card.expanded .summary {
+    display: none;
+  }
+  .card.expanded .back-button {
+    display: flex;
+  }
+}
+
+footer {
+  padding: 18px 0;
+  background: var(--primary);
+  color: #fff;
+  margin-top: 40px;
+  text-align: center;
+}
+  </style>
+
+     <link rel="stylesheet" href="style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+  </head>
+  <body>
+     <header>
+      <div class="container header-content">
+        <a href="#" class="logo">Wai Yan Service</a>
+
+        <nav id="main-nav">
+          <a href="index.html">ပင်မစာမျက်နှာ</a>
+          <a href="services.html">ဝန်ဆောင်မှုများ</a>
+          <a href="#about">ကျွန်တော်တို့အကြောင်း</a>
+          <a href="#contact">ဆက်သွယ်ရန်</a>
+          <a href="#" class="nav-cta">📅 ချိန်းဆိုခြင်း</a>
+        </nav>
+
+        <button class="menu-toggle" aria-label="Toggle navigation">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+    </header>
+
+    <main class="site-wrap">
+      <section class="lead" >
+        <h1>ကျွန်တော်တို့၏ ဝန်ဆောင်မှုများ</h1>
+        <p>
+          မြန်မာဘာသာဖြင့် အတိအကျရှင်းလင်းသော လိုင်စင်နှင့် မောင်းနှင်မှုဆိုင်ရာ
+          ဝန်ဆောင်မှုများ
+        </p>
+      </section>
+
+     <section class="service-cards" aria-label="services">
+  <!-- Card 1 -->
+  <article class="card">
+    <div class="illustration-box" style="background-image: url('placeholder-car.jpg')">
+      🚘
+    </div>
+    <h3>မြန်မာလိုင်စင်မှ ဂျပန်လိုင်စင်သို့ အပြောင်းအလဲ</h3>
+    <p class="summary">မြန်မာလိုင်စင်မှ ဂျပန်လိုင်စင် (Gaimen Kirikae) အမြန်ဆုံး အဆင်ပြေဆုံး လဲလှယ်ပေးခြင်း။</p>
+    <div class="detail" aria-hidden="true">
+      <h4>လိုအပ်သော စာရွက်စာတမ်းများ</h4>
+      <ul>
+        <li>မြန်မာနိုင်ငံ ထုတ် မူရင်း လိုင်စင်</li>
+        <li>နိုင်ငံကူးလက်မှတ် (Passport)</li>
+        <li>Jūminhyō (住民票)</li>
+        <li>ဘာသာပြန်ထားသော လိုင်စင်စာရွက်</li>
+      </ul>
+      <h4>လုပ်ငန်းစဉ်</h4>
+      <ol>
+        <li>စာရွက်စာတမ်း စစ်ဆေးခြင်း</li>
+        <li>လိုင်စင်ရုံး သို့ နောက်ဆက်တွဲ လုပ်ဆောင်ခြင်း</li>
+        <li>လိုအပ်ပါက စမ်းသပ်မှုများအတွက် လမ်းညွှန်ပေးခြင်း</li>
+      </ol>
+      <p>ယုံကြည်စိတ်ချစွာ ဝန်ဆောင်မှု ပေးဆောင်ပါသည်။</p>
+    </div>
+    <div class="cta-button read-more">အသေးစိတ်ဖတ်ရန်</div>
+    <button class="back-button" aria-label="back">✕</button>
+  </article>
+<!-- Card 1 -->
+  <article class="card">
+    <div class="illustration-box" style="background-image: url('placeholder-car.jpg')">
+      🚘
+    </div>
+    <h3>မြန်မာလိုင်စင်မှ ဂျပန်လိုင်စင်သို့ အပြောင်းအလဲ</h3>
+    <p class="summary">မြန်မာလိုင်စင်မှ ဂျပန်လိုင်စင် (Gaimen Kirikae) အမြန်ဆုံး အဆင်ပြေဆုံး လဲလှယ်ပေးခြင်း။</p>
+    <div class="detail" aria-hidden="true">
+      <h4>လိုအပ်သော စာရွက်စာတမ်းများ</h4>
+      <ul>
+        <li>မြန်မာနိုင်ငံ ထုတ် မူရင်း လိုင်စင်</li>
+        <li>နိုင်ငံကူးလက်မှတ် (Passport)</li>
+        <li>Jūminhyō (住民票)</li>
+        <li>ဘာသာပြန်ထားသော လိုင်စင်စာရွက်</li>
+      </ul>
+      <h4>လုပ်ငန်းစဉ်</h4>
+      <ol>
+        <li>စာရွက်စာတမ်း စစ်ဆေးခြင်း</li>
+        <li>လိုင်စင်ရုံး သို့ နောက်ဆက်တွဲ လုပ်ဆောင်ခြင်း</li>
+        <li>လိုအပ်ပါက စမ်းသပ်မှုများအတွက် လမ်းညွှန်ပေးခြင်း</li>
+      </ol>
+      <p>ယုံကြည်စိတ်ချစွာ ဝန်ဆောင်မှု ပေးဆောင်ပါသည်။</p>
+    </div>
+    <div class="cta-button read-more">အသေးစိတ်ဖတ်ရန်</div>
+    <button class="back-button" aria-label="back">✕</button>
+  </article>
+<!-- Card 1 -->
+  <article class="card">
+    <div class="illustration-box" style="background-image: url('placeholder-car.jpg')">
+      🚘
+    </div>
+    <h3>မြန်မာလိုင်စင်မှ ဂျပန်လိုင်စင်သို့ အပြောင်းအလဲ</h3>
+    <p class="summary">မြန်မာလိုင်စင်မှ ဂျပန်လိုင်စင် (Gaimen Kirikae) အမြန်ဆုံး အဆင်ပြေဆုံး လဲလှယ်ပေးခြင်း။</p>
+    <div class="detail" aria-hidden="true">
+      <h4>လိုအပ်သော စာရွက်စာတမ်းများ</h4>
+      <ul>
+        <li>မြန်မာနိုင်ငံ ထုတ် မူရင်း လိုင်စင်</li>
+        <li>နိုင်ငံကူးလက်မှတ် (Passport)</li>
+        <li>Jūminhyō (住民票)</li>
+        <li>ဘာသာပြန်ထားသော လိုင်စင်စာရွက်</li>
+      </ul>
+      <h4>လုပ်ငန်းစဉ်</h4>
+      <ol>
+        <li>စာရွက်စာတမ်း စစ်ဆေးခြင်း</li>
+        <li>လိုင်စင်ရုံး သို့ နောက်ဆက်တွဲ လုပ်ဆောင်ခြင်း</li>
+        <li>လိုအပ်ပါက စမ်းသပ်မှုများအတွက် လမ်းညွှန်ပေးခြင်း</li>
+      </ol>
+      <p>ယုံကြည်စိတ်ချစွာ ဝန်ဆောင်မှု ပေးဆောင်ပါသည်။</p>
+    </div>
+    <div class="cta-button read-more">အသေးစိတ်ဖတ်ရန်</div>
+    <button class="back-button" aria-label="back">✕</button>
+  </article>
+<!-- Card 1 -->
+  <article class="card">
+    <div class="illustration-box" style="background-image: url('placeholder-car.jpg')">
+      🚘
+    </div>
+    <h3>မြန်မာလိုင်စင်မှ ဂျပန်လိုင်စင်သို့ အပြောင်းအလဲ</h3>
+    <p class="summary">မြန်မာလိုင်စင်မှ ဂျပန်လိုင်စင် (Gaimen Kirikae) အမြန်ဆုံး အဆင်ပြေဆုံး လဲလှယ်ပေးခြင်း။</p>
+    <div class="detail" aria-hidden="true">
+      <h4>လိုအပ်သော စာရွက်စာတမ်းများ</h4>
+      <ul>
+        <li>မြန်မာနိုင်ငံ ထုတ် မူရင်း လိုင်စင်</li>
+        <li>နိုင်ငံကူးလက်မှတ် (Passport)</li>
+        <li>Jūminhyō (住民票)</li>
+        <li>ဘာသာပြန်ထားသော လိုင်စင်စာရွက်</li>
+      </ul>
+      <h4>လုပ်ငန်းစဉ်</h4>
+      <ol>
+        <li>စာရွက်စာတမ်း စစ်ဆေးခြင်း</li>
+        <li>လိုင်စင်ရုံး သို့ နောက်ဆက်တွဲ လုပ်ဆောင်ခြင်း</li>
+        <li>လိုအပ်ပါက စမ်းသပ်မှုများအတွက် လမ်းညွှန်ပေးခြင်း</li>
+      </ol>
+      <p>ယုံကြည်စိတ်ချစွာ ဝန်ဆောင်မှု ပေးဆောင်ပါသည်။</p>
+    </div>
+    <div class="cta-button read-more">အသေးစိတ်ဖတ်ရန်</div>
+    <button class="back-button" aria-label="back">✕</button>
+  </article>
+
+  <!-- Card 2,3,4 အားလုံး အခြား card တွေကို အတူတူပုံစံ -->
+</section>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const container = document.querySelector(".service-cards");
+
+  container.addEventListener("click", (e) => {
+    const readMore = e.target.closest(".read-more");
+    const backBtn = e.target.closest(".back-button");
+
+    if (readMore) {
+      const card = readMore.closest(".card");
+      openCard(card);
+    }
+
+    if (backBtn) {
+      const card = backBtn.closest(".card");
+      closeCard(card);
+    }
+  });
+   function openCard(card) {
+    document.querySelectorAll(".card").forEach(c => {
+      if(c !== card) c.style.display = "none";
+    });
+    card.classList.add("expanded");
+    card.querySelector(".detail").setAttribute("aria-hidden", "false");
+    card.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+
+  function closeCard(card) {
+    document.querySelectorAll(".card").forEach(c => c.style.display = "");
+    card.classList.remove("expanded");
+    card.querySelector(".detail").setAttribute("aria-hidden", "true");
+  }
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      const expanded = document.querySelector(".card.expanded");
+      if(expanded) closeCard(expanded);
+    }
+  });
+});
+</script>
+
+
+     
+    </main>
+
+    <footer>
+      <div class="site-wrap">&copy; 2025 Wai Yan Car & License Service</div>
+    </footer>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const cards = Array.from(document.querySelectorAll(".card"));
+
+        function openCard(card) {
+          // hide other cards
+          cards.forEach((c) => {
+            if (c !== card) c.style.display = "none";
+          });
+          card.classList.add("expanded");
+          card.querySelector(".detail")?.setAttribute("aria-hidden", "false");
+          card.querySelector(".back-button")?.focus();
+          // scroll into view on desktops
+          setTimeout(
+            () => card.scrollIntoView({ behavior: "smooth", block: "center" }),
+            50
+          );
+        }
+
+        function closeCard(card) {
+          cards.forEach((c) => (c.style.display = ""));
+          card.classList.remove("expanded");
+          card.querySelector(".detail")?.setAttribute("aria-hidden", "true");
+        }
+
+        cards.forEach((card) => {
+          const openBtn = card.querySelector(".read-more");
+          const closeBtn = card.querySelector(".back-button");
+
+          if (openBtn) {
+            openBtn.addEventListener("click", () => openCard(card));
+            openBtn.addEventListener("keydown", (e) => {
+              if (e.key === "Enter" || e.key === " ") openCard(card);
+            });
+          }
+          if (closeBtn) {
+            closeBtn.addEventListener("click", () => closeCard(card));
+          }
+        });
+
+        // close on Escape
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape") {
+            const expanded = document.querySelector(".card.expanded");
+            if (expanded) closeCard(expanded);
+          }
+        });
+      });
+    </script>
+  </body>
+</html>

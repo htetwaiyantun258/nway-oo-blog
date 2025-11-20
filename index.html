@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="my">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Wai Yan Car & License Service</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <header>
+      <div class="container header-content">
+        <a href="#" class="logo">Nway Oo</a>
+
+        <nav id="main-nav">
+          <a href="#home">ပင်မစာမျက်နှာ</a>
+          <a href="services.html">ဝန်ဆောင်မှုများ</a>
+          <a href="about.html">ကျွန်တော်တို့အကြောင်း</a>
+          <a href="booking.html" class="nav-cta">📅 ချိန်းဆိုခြင်း</a>
+        </nav>
+
+        <button class="menu-toggle" aria-label="Toggle navigation">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section
+        id="home"
+        class="hero"
+        style="
+          position: relative;
+          background-image: url('background-image.jpg');
+          background-size: cover;
+          background-position: center;
+          background-repeat: no-repeat;
+          color: white;
+          padding: 120px 20px;
+          text-align: center;
+        "
+      >
+        <!-- Overlay ကြောင့် စာသား ထင်မြင်စေဖို့ -->
+        <div
+          style="
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1;
+          "
+        ></div>
+
+        <!-- စာသား သူ့ container -->
+        <div
+          class="container"
+          style="position: relative; z-index: 2; max-width: 800px; margin: auto"
+        >
+          <h1 style="font-size: 2rem; margin-bottom: 20px">
+            "ဂျပန်ကားလိုင်စင်ရဖို့ ခက်တယ်" ဆိုတာကို မေ့လိုက်ပါ။
+          </h1>
+          <br />
+          <p style="font-size: 1.2rem; margin-bottom: 30px">
+            ကားလိုင်စင်၊ ကျောင်းရှာဖွေမှု၊ စာမေးပွဲပြင်ဆင်မှု နှင့် Forklift
+            လိုင်စင်များအတွက် စိတ်ချယုံကြည်စွာ ဝန်ဆောင်မှုပေးနေပါသည်
+          </p>
+          <div class="cta-group">
+            <a
+              href="services.html"
+              class="button primary"
+              style="
+                margin-right: 15px;
+                padding: 12px 25px;
+                background-color: #ff6600;
+                color: white;
+                border-radius: 6px;
+                text-decoration: none;
+              "
+              >ဝန်ဆောင်မှုများ ကြည့်ရန်</a
+            >
+            <a
+              href="booking.html"
+              class="button secondary"
+              style="
+                padding: 12px 25px;
+                background-color: transparent;
+                color: white;
+                border: 2px solid white;
+                border-radius: 6px;
+                text-decoration: none;
+              "
+              >📞 ယခုဆက်သွယ်ပါ</a
+            >
+          </div>
+        </div>
+      </section>
+
+      <section id="services-overview" class="section-padding">
+        <div class="container">
+          <h2>ဝန်ဆောင်မှု အဓိကအချက်များ</h2>
+          <div class="services-grid">
+            <div class="service-card">
+              <i class="fas fa-solid fa-car-side fa-3x"></i>
+              <h3>လိုင်စင် အပြောင်းအလဲ</h3>
+              <p>
+                မြန်မာလိုင်စင်မှ ဂျပန်လိုင်စင်သို့ အမြန်ဆုံးနှင့် အလွယ်ကူဆုံး
+                လဲလှယ်ပေးခြင်း။
+              </p>
+            </div>
+            <div class="service-card">
+              <i class="fas fa-solid fa-school fa-3x"></i>
+              <h3>သင်တန်းကျောင်း ရှာဖွေမှု</h3>
+              <p>
+                သင့်နေထိုင်ရာအနီးဆုံး အရည်အသွေးမြင့် ကားမောင်းသင်တန်းကျောင်းများ
+                ရှာဖွေပေးခြင်း။
+              </p>
+            </div>
+            <div class="service-card">
+              <i class="fas fa-solid fa-book-open-reader fa-3x"></i>
+              <h3>Online စာမေးပွဲ Course</h3>
+              <p>
+                ဂျပန်လိုင်စင် စာမေးပွဲအောင်မြင်ရေးအတွက် မြန်မာဘာသာဖြင့်
+                အဆင့်မြင့် Online Course ။
+              </p>
+            </div>
+            <div class="service-card">
+              <i class="fas fa-solid fa-truck-monster fa-3x"></i>
+              <h3>Forklift လိုင်စင်</h3>
+              <p>
+                အလုပ်အကိုင် အခွင့်အလမ်းများအတွက် လိုအပ်သော Forklift
+                လိုင်စင်ရရှိအောင် ကူညီပေးခြင်း။
+              </p>
+            </div>
+          </div>
+          <div class="text-center">
+            <a href="services.html" class="button primary mt-2"
+              >ဝန်ဆောင်မှု အပြည့်အစုံ</a
+            >
+          </div>
+        </div>
+      </section>
+
+      <section id="about" class="section-padding">
+        <div class="container about-flex">
+          <div class="about-text">
+            <br /><br />
+            <h2>ကျွန်တော်တို့ Nway Oo အကြောင်း</h2>
+            <br />
+            <p>
+              "Nway Oo ရဲ့ ရည်ရွယ်ချက်" ဂျပန်မှာ အခြေချနေထိုင်သူ
+              မြန်မာတိုင်းရင်းသားတွေအတွက် လိုင်စင်ကိစ္စတွေဟာ ဘယ်လောက်
+              အလုပ်ရှုပ်ပြီး စိတ်ပင်ပန်းရလဲဆိုတာ ကျွန်တော်တို့ နားလည်ပါတယ်။
+              ဒါကြောင့် Nway Oo Service ကို စတင်ခဲ့တာ ဖြစ်ပါတယ်။
+              ကျွန်တော်တို့ရဲ့ ဝန်ဆောင်မှုဟာ နှစ်ရှည်လများ အတွေ့အကြုံ အပေါ်
+              အခြေခံထားပြီး ဂျပန်ဥပဒေနဲ့အညီ မှန်ကန်တိကျမှုကို အာမခံပါတယ်။
+              ကျွန်တော်တို့ရဲ့ ရည်မှန်းချက်ကတော့ အခက်အခဲမရှိ၊ အချိန်ကုန်သက်သာစွာ
+              နဲ့ မြန်မာလူမျိုးတိုင်း ဂျပန်နိုင်ငံမှာ လိုင်စင်ရရှိပြီး
+              လုံခြုံစိတ်ချစွာ ကားမောင်းနှင်နိုင်ဖို့ ဖြစ်ပါတယ်။
+            </p>
+            <br />
+
+            <a href="booking.html" class="button primary"
+              >ယုံကြည်စိတ်ချစွာ ဆက်သွယ်ပါ</a
+            >
+          </div>
+          <div class="about-image">
+            <img src="team.jpg" alt="Wai Yan Team" />
+          </div>
+        </div>
+      </section>
+
+      <section id="team" class="section-padding">
+        <div class="container">
+          <h2>ကျွန်တော်တို့ အဖွဲ့</h2>
+          <p>
+            အတွေ့အကြုံများပြည့်စုံသော အသင်းသားများကြောင့် သင်၏ လိုင်စင်
+            လုပ်ငန်းစဉ်များကို အဆင်ပြေစေပါသည်။
+          </p>
+
+          <div class="team-grid">
+            <div class="team-member">
+              <img src="waiyan.jpg" alt="Wai Yan" />
+              <h3>Wai Yan</h3>
+              <p class="role">Founder / License Specialist</p>
+              <p class="bio">
+                လိုင်စင်အပြောင်းအလဲနှင့် စာရွက်စာတမ်း တင်သွင်းမှု အတွေ့အကြုံ
+                ရှိသူ။
+              </p>
+            </div>
+
+            <div class="team-member">
+              <img src="waiyan.jpg" alt="Ko Aung" />
+              <h3>Ko Aung</h3>
+              <p class="role">Driving Instructor Coordinator</p>
+              <p class="bio">
+                မောင်းနှင်မှုသင်တန်းများ စီစဉ်ပေးသူ၊ ကျောင်းများနှင့်
+                ဆက်သွယ်ပေးသူ။
+              </p>
+            </div>
+
+            <div class="team-member">
+              <img src="waiyan.jpg" alt="Ma Hla" />
+              <h3>Ma Hla</h3>
+              <p class="role">Customer Support</p>
+              <p class="bio">
+                ဖုန်းနှင့် အွန်လိုင်းမေးမြန်းချက်များ ကို စနစ်တကျ တုံ့ပြန်ပေးသူ။
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="testimonials" class="bg-light section-padding">
+        <div class="container">
+          <h2>ဖောက်သည်များ၏ မိတ်ဆွေခြင်း</h2>
+          <p>
+            ဝန်ဆောင်မှုကို အသုံးပြုခဲ့သော ဖောက်သည်များ၏ သဘောထားများ —
+            ယုံကြည်စိတ်ချစွာ ဖတ်ပါ။
+          </p>
+
+          <div class="testimonials-grid">
+            <div class="testimonial">
+              <p class="quote">
+                "မြန်မာလိုင်စင်မှ ဂျပန်လိုင်စင်သို့ ပြောင်းလဲရာတွင်
+                လမ်းညွှန်မှုက ထိရောက်ပြီး အစုံအလင် ကူညီပေးခဲ့ပါတယ်။"
+              </p>
+              <p class="author">— မောင်ထက် (Toyota, Aichi)</p>
+            </div>
+
+            <div class="testimonial">
+              <p class="quote">
+                "သင်တန်းကျောင်းရှာဖွေရေးက အလွန်အဆင်ပြေခဲ့ပြီး စရိတ်နှင့်
+                အချိန်ဇယားကို ကောင်းစွာ ကိုက်ညီစေခဲ့ပါသည်။"
+              </p>
+              <p class="author">— စည်သူ (Nagoya)</p>
+            </div>
+
+            <div class="testimonial">
+              <p class="quote">
+                "Online Course ကြောင့် စာမေးပွဲဖြေဆိုရာတွင်
+                အကြမ်းဖျဉ်းပြုလုပ်နိုင်သဖြင့် အောင်မြင်ခဲ့ပါတယ်။"
+              </p>
+              <p class="author">— ကိုမောင် (Gifu)</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer id="legendary-footer">
+      <div class="site-wrap footer-top-section">
+        <div class="newsletter-signup">
+          <h2>လိုင်စင်ကိစ္စ အဆင်ပြေချောမွေ့ဖို့ အခုပဲ စာရင်းသွင်းပါ</h2>
+        </div>
+        <div class="newsletter-form-container">
+          <div class="newsletter-form">
+            <input
+              type="email"
+              placeholder="Enter your email"
+              aria-label="Enter your email for newsletter"
+            />
+            <button class="subscribe-btn">Subscribe</button>
+          </div>
+          <p class="newsletter-info">
+            Join 2500+ people reading our newsletter
+          </p>
+        </div>
+      </div>
+
+      <div class="site-wrap footer-links-section">
+        <div class="footer-col footer-branding">
+          <div class="social-links">
+            <a href="https://www.facebook.com/share/1DE31DsGhD/"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://www.facebook.com/share/1DE31DsGhD/"><i class="fab fa-twitter"></i></a>
+            <a href="https://www.facebook.com/share/1DE31DsGhD/"><i class="fab fa-youtube"></i></a>
+            <a href="https://www.facebook.com/share/1DE31DsGhD/"><i class="fab fa-instagram"></i></a>
+          </div>
+        </div>
+
+        <div class="footer-links-group">
+          <div class="footer-col">
+            <h4>PARTNERS</h4>
+            <ul>
+              <li><a href="#">Our partners</a></li>
+              <li><a href="#">Become a partner</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>COMPANY</h4>
+            <ul>
+              <li><a href="index.html">News</a></li>
+              <li><a href="services.html">Services</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>ABOUT US</h4>
+            <ul>
+              <li><a href="about.html">About</a></li>
+              <li><a href="booking.html">Booking</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom-bar">
+        <div class="site-wrap footer-bottom-content">
+          <p class="copyright">
+            Copyright © 2025-2026 Nway Oo, All rights reserved.
+          </p>
+          <div class="bottom-links">
+            <a href="#">Privacy Policy</a>
+            <a href="#">Cookie Policy</a>
+            <a href="#">Terms & Conditions</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>

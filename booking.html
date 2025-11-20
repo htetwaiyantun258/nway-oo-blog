@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="my">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Booking Form</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      body {
+        font-family: "Inter", sans-serif;
+        background: #f0f7f3;
+        margin: 0;
+        padding: 0;
+        color: #222;
+      }
+
+      .site-wrap {
+        max-width: 600px; /* နည်းနည်းသေး */
+        margin: 0 auto;
+        padding: 30px 16px;
+      }
+
+      .booking-form {
+        background: #fff;
+        padding: 28px 20px; /* နည်းနည်းသေး */
+        border-radius: 14px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+      }
+
+      .booking-form h2 {
+        margin-top: 0;
+        margin-bottom: 20px;
+        font-size: 1.6rem;
+        color: #f39c12; /* primary color */
+        text-align: center;
+      }
+
+      .booking-form label {
+        display: block;
+        font-weight: 600;
+        margin-bottom: 6px;
+        color: black; /* text black */
+        font-size: 0.95rem;
+      }
+
+      .booking-form input,
+      .booking-form textarea,
+      .booking-form select {
+        width: 100%;
+        padding: 10px 12px;
+        margin-bottom: 16px;
+        border: 1px solid #f39c12; /* orange border */
+        border-radius: 8px;
+        font-size: 0.95rem;
+        transition: border-color 0.2s, box-shadow 0.2s;
+      }
+
+      .booking-form input:focus,
+      .booking-form textarea:focus,
+      .booking-form select:focus {
+        outline: none;
+        border-color: #f39c12;
+        box-shadow: 0 0 6px rgba(243, 156, 18, 0.3);
+      }
+
+      .booking-form textarea {
+        resize: vertical;
+        min-height: 80px;
+      }
+
+      .booking-form input[type="file"] {
+        padding: 6px 10px;
+      }
+
+      .booking-form button[type="submit"] {
+        background: #f39c12;
+        color: black;
+        font-weight: 700;
+        font-size: 1rem;
+        padding: 10px 0;
+        width: 100%;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        text-transform: uppercase;
+        transition: background 0.2s, transform 0.2s;
+      }
+
+      .booking-form button[type="submit"]:hover {
+        background: black;
+        color: #f39c12;
+        transform: translateY(-2px);
+      }
+
+      .booking-success {
+        display: none;
+        text-align: center;
+        padding: 20px;
+        background: #d4f1e4;
+        color: #2f7a6b;
+        border-radius: 12px;
+        font-weight: 600;
+        margin-top: 16px;
+      }
+
+      @media (max-width: 600px) {
+        .site-wrap {
+          padding: 20px 12px;
+        }
+
+        .booking-form {
+          padding: 20px 12px;
+        }
+      }
+      @media (max-width: 768px) {
+        .about-flex {
+          flex-direction: column;
+        }
+        #main-nav {
+          display: none;
+          flex-direction: column;
+          width: 100%;
+        }
+        #main-nav.active {
+          display: flex;
+        }
+        #main-nav a {
+          margin: 10px 0;
+        }
+        .menu-toggle {
+          display: block;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="container header-content">
+        <a href="index.html" class="logo">Nway Oo</a>
+
+        <nav id="main-nav">
+          <a href="index.html">ပင်မစာမျက်နှာ</a>
+          <a href="services.html">ဝန်ဆောင်မှုများ</a>
+          <a href="about.html">ကျွန်တော်တို့အကြောင်း</a>
+          <a href="booking.html" class="nav-cta">📅 ချိန်းဆိုခြင်း</a>
+        </nav>
+
+        <button class="menu-toggle" aria-label="Toggle navigation">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+    </header>
+    <main class="site-wrap">
+      <form
+        class="booking-form"
+        name="booking"
+        method="POST"
+        data-netlify="true"
+        enctype="multipart/form-data"
+        action="thankyou.html"
+      >
+        <input type="hidden" name="form-name" value="booking" />
+
+        <h2>Booking Form</h2>
+
+        <label for="name">နာမည်</label>
+        <input type="text" id="name" name="name" required />
+
+        <label for="phone">ဖုန်းနံပါတ်</label>
+        <input type="tel" id="phone" name="phone" required />
+
+        <label for="fb">Facebook Link</label>
+        <input type="url" id="fb" name="fb" />
+
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" required />
+
+        <label for="service">ဝန်ဆောင်မှု ရွေးချယ်ပါ</label>
+        <select id="service" name="service" required>
+          <option value="">-- ဝန်ဆောင်မှု ရွေးချယ်ပါ --</option>
+          <option value="license_change">လိုင်စင် အပြောင်းအလဲ</option>
+          <option value="driving_school">သင်တန်းကျောင်း ရှာဖွေမှု</option>
+          <option value="online_course">Online စာမေးပွဲ Course</option>
+          <option value="forklift">Forklift လိုင်စင်</option>
+        </select>
+
+        <label for="calendar">ရက်ချိန်း</label>
+        <input type="date" id="calendar" name="calendar" required />
+
+        <label for="note">မှတ်ချက်</label>
+        <textarea id="note" name="note"></textarea>
+
+        <label for="file">ဖိုင် Upload</label>
+        <input type="file" id="file" name="file" />
+
+        <button type="submit">Booking Submit</button>
+
+        <div class="booking-success">
+          Thank you! Your booking was submitted.
+        </div>
+      </form>
+    </main>
+    <script src="script.js"></script>
+  </body>
+</html>
